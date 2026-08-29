@@ -83,11 +83,18 @@ pub fn calculate_ssimulacra2(
 
     // Convert flat RGB8 buffer to [u8; 3] array for fast-ssim2
     let ref_pixels: Vec<[u8; 3]> = reference
-        .chunks_exact(3)
+        .as_chunks::<3>()
+        .0
+        .iter()
         .map(|c| [c[0], c[1], c[2]])
         .collect();
 
-    let test_pixels: Vec<[u8; 3]> = test.chunks_exact(3).map(|c| [c[0], c[1], c[2]]).collect();
+    let test_pixels: Vec<[u8; 3]> = test
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .map(|c| [c[0], c[1], c[2]])
+        .collect();
 
     let ref_img = ImgVec::new(ref_pixels, width, height);
     let test_img = ImgVec::new(test_pixels, width, height);

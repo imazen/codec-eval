@@ -101,7 +101,9 @@ fn srgb_to_linear(srgb: u8) -> f32 {
 #[must_use]
 pub fn rgb8_to_dssim_image(data: &[u8], width: usize, height: usize) -> ImgVec<RGBA<f32>> {
     let pixels: Vec<RGBA<f32>> = data
-        .chunks_exact(3)
+        .as_chunks::<3>()
+        .0
+        .iter()
         .map(|rgb| RGBA {
             r: srgb_to_linear(rgb[0]),
             g: srgb_to_linear(rgb[1]),
@@ -130,7 +132,9 @@ pub fn rgb8_to_dssim_image(data: &[u8], width: usize, height: usize) -> ImgVec<R
 #[must_use]
 pub fn rgba8_to_dssim_image(data: &[u8], width: usize, height: usize) -> ImgVec<RGBA<f32>> {
     let pixels: Vec<RGBA<f32>> = data
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .map(|rgba| RGBA {
             r: srgb_to_linear(rgba[0]),
             g: srgb_to_linear(rgba[1]),

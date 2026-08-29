@@ -106,7 +106,7 @@ impl ImageData {
                 height,
             } => {
                 let mut rgb = Vec::with_capacity(width * height * 3);
-                for chunk in data.chunks_exact(4) {
+                for chunk in data.as_chunks::<4>().0 {
                     rgb.push(chunk[0]);
                     rgb.push(chunk[1]);
                     rgb.push(chunk[2]);

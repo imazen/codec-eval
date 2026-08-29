@@ -65,7 +65,9 @@ pub fn decode_jpeg_with_icc(data: &[u8]) -> Result<ImageData> {
         jpeg_decoder::PixelFormat::L16 => {
             // 16-bit grayscale - take high byte and convert to RGB
             pixels
-                .chunks_exact(2)
+                .as_chunks::<2>()
+                .0
+                .iter()
                 .flat_map(|c| {
                     let g = c[0]; // High byte (assuming big endian)
                     [g, g, g]

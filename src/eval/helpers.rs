@@ -124,7 +124,9 @@ pub fn evaluate_single(
         let ref_bytes: Vec<u8> = reference.pixels().flat_map(|p| [p.r, p.g, p.b]).collect();
         let roundtripped = metrics::xyb_roundtrip(&ref_bytes, width, height);
         let pixels: Vec<RGB8> = roundtripped
-            .chunks_exact(3)
+            .as_chunks::<3>()
+            .0
+            .iter()
             .map(|chunk| RGB8::new(chunk[0], chunk[1], chunk[2]))
             .collect();
         reference_img = ImgVec::new(pixels, width, height);

@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Dependency requirements written out in full instead of truncated, at the
+  versions locked and tested: `thiserror` 2 → 2.0.20, `serde` 1.0 → 1.0.229,
+  `serde_json` 1.0 → 1.0.151, `csv` 1.3 → 1.4.0, `imgref` 1.10 → 1.12.3,
+  `rgb` 0.8 → 0.8.53, `rayon` 1.10 → 1.12.0, `chrono` 0.4 → 0.4.45, `clap`
+  4.5 → 4.6.6, `tempfile` 3 → 3.27.0, `jpeg-decoder` 0.3 → 0.3.2,
+  `codec-corpus` 1.0 → 1.0.3. The `moxcms` range requirement
+  (`>=0.8, <0.10`) is left exactly as-is.
+- **`dssim-core` held at 3.4.0 — 3.5.1 changes every DSSIM score this crate
+  reports.** Measured over a 12-size × 3-seed × 6-quantisation grid (216 pairs),
+  hashing each `f64` bit-exactly:
+  `dssim-core` 3.4.0 → mean `0.008580308062`, SHA-256
+  `5bc39c46145912918dd8b102e38471df34115477307a740e4f7802f02236b1bc`;
+  `dssim-core` 3.5.1 → mean `0.008580163654`, SHA-256
+  `1fa693f6b5840e2ed9fec40977cbc8f51bd0e32c92497bcfabf0cec0f9475cba`.
+  **216 of 216 cases differ**, worst relative delta **17.8 %** (8×8, q=2:
+  2.4859e-05 → 2.9286e-05). That is a metric change, not float noise, and it
+  would silently make every number this tool has published incomparable with
+  new ones. The committed lockfile pins 3.4.0; see the tracking issue.
+- `archmage` / `archmage-macros` / `magetypes` 0.9.17, `butteraugli` 0.9.0 and
+  `codec-corpus` 1.0.3 were pinned back after the refresh moved them —
+  zen-family crates do not move as a side effect of a third-party update.
+
+### Fixed
+
+- `clippy::chunks_exact_to_as_chunks` at 7 sites (`decode.rs`, `eval/helpers.rs`,
+  `eval/session.rs`, `metrics/butteraugli.rs`, `metrics/dssim.rs` ×2,
+  `metrics/ssimulacra2.rs`). Newer clippy errors on these under CI's
+  `-D warnings`, which would have turned the currently-green CI red. The DSSIM
+  hash above is unchanged after the refactor, so no metric moved.
+
 ## [0.3.3] - 2026-07-24
 
 First publish since 0.3.2. **0.3.1 and 0.3.2 were both unresolvable from
