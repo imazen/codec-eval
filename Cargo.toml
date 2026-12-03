@@ -22,7 +22,7 @@ csv = "1.4.0"
 imgref = "1.12.3"
 rgb = "0.8.53"
 dssim-core = "3.4.0"
-fast-ssim2 = { version = "0.8.0", features = ["imgref"] }
+fast-ssim2 = { version = "0.9.1", features = ["imgref"] }
 butteraugli = "0.9.0"
 rayon = "1.12.0"
 chrono = { version = "0.4.45", features = ["serde"] }
